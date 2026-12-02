@@ -1,0 +1,15 @@
+{
+  "name": "musclora-store",
+  "version": "1.0.0",
+  "description": "MUSCLORA — Performance-engineered gym nutrition and supplements storefront with Node.js + SQLite backend.",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" fill="none">
+  <defs>
+    <radialGradient id="bg2" cx="50%" cy="42%" r="60%">
+      <stop offset="0%" stop-color="#1E2329"/>
+      <stop offset="100%" stop-color="#0D1014"/>
+    </radialGradient>
+    <linearGradient id="steel" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#14171C"/>
+      <stop offset="28%" stop-color="#2F3540"/>
+      <stop offset="68%" stop-color="#1A1E24"/>
+      <stop offset="100%" stop-color="#0B0D10"/>
+    </linearGradient>
+    <radialGradient id="shadow2" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#bg2)"/>
+  <ellipse cx="400" cy="680" rx="165" ry="30" fill="url(#shadow2)"/>
+  <!-- Carry loop -->
+  <path d="M472 126 C524 126 534 185 485 198" stroke="#C8FF2E" stroke-width="14" stroke-linecap="round" fill="none"/>
+  <!-- Spout cap -->
+  <rect x="335" y="108" width="90" height="44" rx="10" fill="#1E232B" stroke="#39414E" stroke-width="2"/>
+  <!-- Screw lid -->
+  <rect x="278" y="148" width="244" height="58" rx="14" fill="#161A20" stroke="#323945" stroke-width="2"/>
+  <rect x="278" y="198" width="244" height="8" fill="#C8FF2E"/>
+  <!-- Bottle body -->
+  <path d="M278 210 L522 210 L504 630 C503 652 486 668 464 668 L336 668 C314 668 297 652 296 630 Z" fill="url(#steel)" stroke="#2F3642" stroke-width="2"/>
+  <!-- Vertical MUSCLORA wordmark -->
+  <g transform="translate(400 440) rotate(-90)">
+    <text x="0" y="12" text-anchor="middle" fill="#F2F5F8" font-family="system-ui, -apple-system, sans-serif" font-weight="900" font-size="38" letter-spacing="10">MUSCLORA</text>
+  </g>
+  <!-- Bottom badge -->
+  <rect x="352" y="610" width="96" height="24" rx="12" fill="#111419" stroke="#C8FF2E" stroke-width="1.5"/>
+  <text x="400" y="626" text-anchor="middle" fill="#C8FF2E" font-family="monospace" font-weight="700" font-size="11" letter-spacing="1.5">28 OZ / 820ML</text>
+</svg>

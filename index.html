@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const saved = localStorage.getItem('color-scheme');
+      if (saved === 'light' || saved === 'dark') {
+        document.querySelector('meta[name="color-scheme"]').content = saved;
+      }
+    } catch {}
+  </script>
+  <title>MUSCLORA — Clinical-Grade Gym Protein &amp; Performance Nutrition</title>
+  <meta name="description" content="MUSCLORA engineers lab-verified whey isolate, micronized creatine, pre-workout, and recovery formulas for peak strength and lean muscle.">
+  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="announcement-bar" role="region" aria-label="Store promotions">
+    <p>
+      <strong>FREE EXPRESS SHIPPING</strong> OVER ₹2,999 &bull;
+      USE CODE <code>MUSCLE15</code> FOR 15% OFF (₹2,500+) &bull;
+      SUPPORT: <a href="tel:+919053771272" style="text-decoration: underline;">9053771272</a>
+    </p>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="#top" aria-label="MUSCLORA Home">
+        <svg class="brand-mark" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="currentColor" fill-opacity="0.1"/>
+          <path d="M14 48V16h8l10 15 10-15h8v32h-8V29l-10 14-10-14v19h-8z" fill="currentColor"/>
+        </svg>
+        <span class="brand-wordmark">MUSCLORA</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <ul>
+          <li><a href="#catalog">Shop Formulas</a></li>
+          <li><a href="#calculator">Protein Calculator</a></li>
+          <li><a href="#lab-purity">Lab Standards</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="theme-toggle-btn" class="icon-btn" aria-label="Toggle color theme">
+          <span class="theme-icon-dark" aria-hidden="true">☾</span>
+          <span class="theme-icon-light" aria-hidden="true">☀</span>
+          <span class="btn-label-sm" id="theme-toggle-text">Theme</span>
+        </button>
+
+        <button type="button" id="open-account-btn" class="ghost-btn">
+          <span id="account-btn-label">Account / Track</span>
+        </button>
+
+        <button type="button" id="open-cart-btn" class="cart-btn" aria-label="Open shopping cart">
+          <span>Bag</span>
+          <span class="cart-badge" id="header-cart-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- HERO -->
+    <section class="hero" id="top" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">PRECISION SPORTS NUTRITION &bull; ZERO PROPRIETARY BLENDS</p>
+          <h1 id="hero-heading">ENGINEERED FOR PURE MUSCLE &amp; PEAK OUTPUT.</h1>
+          <p class="hero-subtitle">
+            Cold-filtered 27g Whey Isolate, 200-mesh Creatine Monohydrate, and clinically dosed Pre-Workouts.
+            Every MUSCLORA tub carries an independent HPLC batch purity ID.
+          </p>
+          <div class="hero-cta-row">
+            <a class="btn btn-primary" href="#catalog">Shop Proteins &amp; Stacks</a>
+            <a class="btn btn-secondary" href="#calculator">Calculate Daily Protein</a>
+          </div>
+          <dl class="hero-metrics">
+            <div>
+              <dt>Protein / Scoop</dt>
+              <dd>27g ISO</dd>
+            </div>
+            <div>
+              <dt>HPLC Purity</dt>
+              <dd>99.9%</dd>
+            </div>
+            <div>
+              <dt>Free Shipping</dt>
+              <dd>₹2,999+</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero-media">
+          <img
+            src="/images/hero-musclora.jpg"
+            alt="MUSCLORA matte-black whey isolate, creatine, and pre-workout containers under studio lighting"
+            width="1200"
+            height="675"
+            fetchpriority="high"
+          >
+          <div class="hero-floating-tag">
+            <span class="dot-live" aria-hidden="true"></span>
+            <span>BATCH #MSC-ISO-2611A VERIFIED</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATALOG -->
+    <section class="section catalog-section" id="catalog" aria-labelledby="catalog-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">PERFORMANCE FORMULAS</p>
+            <h2 id="catalog-heading">Shop MUSCLORA Catalog</h2>
+          </div>
+          <p class="results-counter" id="catalog-count" aria-live="polite">Loading formulas...</p>
+        </div>
+
+        <search>
+          <form id="catalog-filter-form" class="filter-bar" action="#catalog" method="GET">
+            <div class="category-pills" role="group" aria-label="Filter by product category" id="category-pills">
+              <button type="button" class="pill active" data-category="all">All</button>
+              <button type="button" class="pill" data-category="Proteins">Proteins</button>
+              <button type="button" class="pill" data-category="Creatine">Creatine</button>
+              <button type="button" class="pill" data-category="Pre-Workout">Pre-Workout</button>
+              <button type="button" class="pill" data-category="Recovery & Hydration">Recovery &amp; Hydration</button>
+              <button type="button" class="pill" data-category="Gear">Gear</button>
+            </div>
+
+            <div class="filter-controls">
+              <div class="control-group">
+                <label for="catalog-search" class="visually-hidden">Search products</label>
+                <input
+                  type="search"
+                  id="catalog-search"
+                  name="q"
+                  placeholder="Search whey, creatine, pre-workout..."
+                  autocorrect="off"
+                  autocapitalize="none"
+                  spellcheck="false"
+                >
+              </div>
+
+              <div class="control-group">
+                <label for="goal-filter" class="visually-hidden">Filter by training goal</label>
+                <select id="goal-filter" name="goal">
+                  <option value="all">All Training Goals</option>
+                  <option value="Lean Muscle">Lean Muscle</option>
+                  <option value="Strength & Power">Strength &amp; Power</option>
+                  <option value="Energy & Focus">Energy &amp; Focus</option>
+                  <option value="Mass & Bulking">Mass &amp; Bulking</option>
+                  <option value="Recovery & Endurance">Recovery &amp; Endurance</option>
+                </select>
+              </div>
+
+              <div class="control-group">
+                <label for="sort-select" class="visually-hidden">Sort products</label>
+                <select id="sort-select" name="sort">
+                  <option value="featured">Sort: Featured</option>
+                  <option value="protein-desc">Highest Protein (g)</option>
+                  <option value="price-asc">Price: Low to High</option>
+                  <option value="price-desc">Price: High to Low</option>
+                  <option value="rating">Top Rated</option>
+                </select>
+              </div>
+
+              <label class="checkbox-inline" for="instock-only">
+                <input type="checkbox" id="instock-only" name="inStock">
+                <span>In stock only</span>
+              </label>
+            </div>
+          </form>
+        </search>
+
+        <div id="product-grid" class="product-grid" aria-live="polite">
+          <!-- Populated dynamically by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- PROTEIN & STACK CALCULATOR -->
+    <section class="section calculator-section" id="calculator" aria-labelledby="calc-heading">
+      <div class="container calc-layout">
+        <div class="calc-intro">
+          <p class="eyebrow">PERSONALIZED DOSAGE ENGINE</p>
+          <h2 id="calc-heading">Daily Protein &amp; Supplement Stack Calculator</h2>
+          <p>
+            Dial in your exact daily protein target, hydration baseline, and optimal MUSCLORA stack
+            based on body weight, training volume, and dietary preference.
+          </p>
+
+          <form id="calculator-form" class="calc-form" novalidate>
+            <div class="form-row-2">
+              <div class="field">
+                <label for="calc-weight">Body Weight <span aria-hidden="true">*</span></label>
+                <input
+                  type="number"
+                  id="calc-weight"
+                  name="weight"
+                  min="60"
+                  max="500"
+                  step="1"
+                  value="175"
+                  required
+                  data-error="calc-weight-error"
+                >
+                <div id="calc-weight-error" class="error-msg">
+                  <span role="img" aria-label="Error">!</span> Enter a body weight between 60 and 500.
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="calc-unit">Unit</label>
+                <select id="calc-unit" name="unit">
+                  <option value="lbs" selected>Pounds (lbs)</option>
+                  <option value="kg">Kilograms (kg)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field">
+                <label for="calc-goal">Primary Goal</label>
+                <select id="calc-goal" name="goal">
+                  <option value="lean-muscle">Lean Muscle Hypertrophy</option>
+                  <option value="fat-loss">Fat Loss &amp; Cut Retention</option>
+                  <option value="strength">Max Strength &amp; Power</option>
+                  <option value="mass">Clean Mass &amp; Bulking</option>
+                  <option value="endurance">Athletic Endurance</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="calc-days">Training Days / Week</label>
+                <select id="calc-days" name="trainingDays">
+                  <option value="2">2 days / week</option>
+                  <option value="3">3 days / week</option>
+                  <option value="4" selected>4 days / week</option>
+                  <option value="5">5 days / week</option>
+                  <option value="6">6 days / week</option>
+                </select>
+              </div>
+            </div>
+
+            <fieldset class="radio-fieldset">
+              <legend>Protein Source Preference</legend>
+              <div class="radio-row">
+                <label class="radio-card" for="diet-dairy">
+                  <input type="radio" id="diet-dairy" name="diet" value="dairy" checked>
+                  <span>Whey / Casein Dairy</span>
+                </label>
+                <label class="radio-card" for="diet-plant">
+                  <input type="radio" id="diet-plant" name="diet" value="plant">
+                  <span>100% Plant-Based</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <button type="submit" class="btn btn-primary btn-full">Build My Custom Stack</button>
+          </form>
+        </div>
+
+        <div class="calc-results-card" id="calc-results" aria-live="polite">
+          <div class="calc-placeholder">
+            <h3>Your Precision Nutrition Blueprint</h3>
+            <p>Adjust your weight and training parameters to generate your daily macro and supplement blueprint.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LAB STANDARDS -->
+    <section class="section lab-section" id="lab-purity" aria-labelledby="lab-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">CLINICAL TRANSPARENCY</p>
+            <h2 id="lab-heading">Why Athletes Switch to MUSCLORA</h2>
+          </div>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar-card">
+            <span class="pillar-num">01</span>
+            <h3>Cold-Filtered Microfractions</h3>
+            <p>Our ISO-PURE Whey is processed under 4&deg;C to preserve native immunoglobulins and 6.2g natural BCAAs per scoop without acid denaturation.</p>
+          </article>
+          <article class="pillar-card">
+            <span class="pillar-num">02</span>
+            <h3>100% Label Disclosure</h3>
+            <p>Zero proprietary blends, zero amino-spiking with cheap glycine or taurine, and zero synthetic dyes across the entire lineup.</p>
+          </article>
+          <article class="pillar-card">
+            <span class="pillar-num">03</span>
+            <h3>Independent HPLC Audits</h3>
+            <p>Every production run undergoes independent heavy-metal, microbial, and protein-nitrogen assays before receiving its MUSCLORA batch seal.</p>
+          </article>
+          <article class="pillar-card">
+            <span class="pillar-num">04</span>
+            <h3>Rapid Dispatch &amp; Tracking</h3>
+            <p>Orders placed through our store immediately lock inventory and issue a live <code>MSC-</code> tracking ID straight to your account.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ & NEWSLETTER -->
+    <section class="section faq-section" id="faq" aria-labelledby="faq-heading">
+      <div class="container faq-grid">
+        <div>
+          <p class="eyebrow">COMMON QUESTIONS</p>
+          <h2 id="faq-heading">Formulation &amp; Shipping FAQ</h2>
+          <div class="faq-list">
+            <details name="musclora-faq" open>
+              <summary>What makes ISO-PURE Whey Isolate easier to digest than concentrate?</summary>
+              <p>Cross-flow microfiltration removes nearly all lactose and milk fat (less than 0.5g fat and 1g carbs per scoop), and we add DigeZyme digestive enzymes to eliminate post-shake bloating.</p>
+            </details>
+            <details name="musclora-faq">
+              <summary>Do I need to load MICRON-5 Creatine Monohydrate?</summary>
+              <p>No loading phase is required. Taking 5g daily saturates muscle phosphocreatine stores within 21–28 days without stomach discomfort.</p>
+            </details>
+            <details name="musclora-faq">
+              <summary>What promo codes can I use at checkout?</summary>
+              <p>Use <code>FIRST10</code> for 10% off any order, <code>MUSCLE15</code> for 15% off orders over ₹2,500, or <code>STACK20</code> for ₹500 off orders over ₹5,000. Orders over ₹2,999 ship free.</p>
+            </details>
+            <details name="musclora-faq">
+              <summary>How can I contact MUSCLORA or track an order?</summary>
+              <p>Call or WhatsApp our athlete support desk at <a href="tel:+919053771272" style="text-decoration: underline;"><strong>9053771272</strong></a>, or click <strong>Account / Track</strong> in the top bar to look up any order number (<code>MSC-...</code>) or open the store admin console.</p>
+            </details>
+          </div>
+        </div>
+
+        <aside class="newsletter-card" aria-labelledby="newsletter-heading">
+          <p class="eyebrow">VIP ATHLETE DROPS</p>
+          <h2 id="newsletter-heading">Get 10% Off Your First Stack</h2>
+          <p>Receive batch lab reports, limited flavor drops, and training macro protocols.</p>
+          <form id="newsletter-form" class="newsletter-form" novalidate>
+            <div class="field">
+              <label for="nl-email">Email Address <span aria-hidden="true">*</span></label>
+              <input
+                type="email"
+                id="nl-email"
+                name="email"
+                autocomplete="email"
+                autocorrect="off"
+                autocapitalize="none"
+                spellcheck="false"
+                required
+                placeholder="athlete@domain.com"
+                data-error="nl-email-error"
+              >
+              <div id="nl-email-error" class="error-msg">
+                <span role="img" aria-label="Error">!</span> Enter a valid email address like you@example.com.
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="nl-goal">Training Focus</label>
+              <select id="nl-goal" name="goal">
+                <option value="Lean Muscle">Lean Muscle &amp; Hypertrophy</option>
+                <option value="Strength">Strength &amp; Powerlifting</option>
+                <option value="Conditioning">Conditioning &amp; Hybrid</option>
+              </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">Unlock 10% Code</button>
+            <p id="newsletter-status" class="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="brand-wordmark">MUSCLORA</p>
+        <p class="footer-note">Clinical-grade sports nutrition &bull; Support &amp; Orders: <a href="tel:+919053771272" style="text-decoration: underline;">+91 9053771272</a></p>
+      </div>
+      <div class="footer-links">
+        <a href="tel:+919053771272">Call: 9053771272</a>
+        <a href="#catalog">Catalog</a>
+        <a href="#calculator">Calculator</a>
+        <a href="#lab-purity">Lab Purity</a>
+        <button type="button" class="link-btn" id="footer-track-btn">Track Order</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- PRODUCT DETAIL MODAL -->
+  <dialog id="product-dialog" class="modal-dialog modal-lg" closedby="any" aria-labelledby="pd-title">
+    <div class="modal-shell">
+      <div class="modal-header">
+        <p class="eyebrow" id="pd-category">FORMULA DETAILS</p>
+        <button type="button" class="close-btn" id="pd-close-btn" aria-label="Close product details">&times;</button>
+      </div>
+      <div class="modal-body" id="pd-body">
+        <!-- Hydrated dynamically -->
+      </div>
+    </div>
+  </dialog>
+
+  <!-- CART & CHECKOUT DRAWER DIALOG -->
+  <dialog id="cart-dialog" class="drawer-dialog" closedby="any" aria-labelledby="cart-title">
+    <div class="drawer-shell">
+      <div class="modal-header">
+        <h1 id="cart-title" class="drawer-title">Your MUSCLORA Bag</h1>
+        <button type="button" class="close-btn" id="cart-close-btn" aria-label="Close bag">&times;</button>
+      </div>
+
+      <div class="shipping-meter" id="shipping-meter">
+        <p id="shipping-meter-text">Add ₹2,999 for Free Express Shipping</p>
+        <progress id="shipping-progress" value="0" max="299900"></progress>
+      </div>
+
+      <div class="drawer-content" id="cart-drawer-body">
+        <!-- Cart items or Checkout view -->
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ACCOUNT, ORDER TRACKING & ADMIN DIALOG -->
+  <dialog id="account-dialog" class="modal-dialog modal-lg" closedby="any" aria-labelledby="account-title">
+    <div class="modal-shell">
+      <div class="modal-header">
+        <h1 id="account-title" class="modal-title-sm">MUSCLORA Account &amp; Orders</h1>
+        <button type="button" class="close-btn" id="account-close-btn" aria-label="Close account modal">&times;</button>
+      </div>
+      <div class="modal-body" id="account-body">
+        <!-- Tabs: Sign In/Profile, Track Order, Admin Console -->
+      </div>
+    </div>
+  </dialog>
+
+  <!-- NON-MODAL TOAST POPOVER -->
+  <div id="toast-popover" class="toast-banner" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
